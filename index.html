@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strawberry Bliss — Frescas & Cremosas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --pink-100:#ffeef6;
+      --pink-300:#ff6b9a;
+      --pink-500:#e91e63;
+      --cream:#fff5eb;
+      --card-shadow: 0 8px 24px rgba(233,30,99,0.12);
+      --glass: rgba(255,255,255,0.55);
+      --glass-border: rgba(255,255,255,0.6);
+      --text:#3b2030;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins,system-ui,Arial;
+      background: linear-gradient(180deg,var(--bg),#fff6fb 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo .mark{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink-300),var(--pink-500));box-shadow:var(--card-shadow);
+      color:white;font-family:Pacifico;font-size:20px;
+    }
+    nav a{margin:0 8px;color:var(--text);text-decoration:none;font-weight:600}
+    .hero{
+      padding:36px 24px;
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+    }
+    .hero-card{background:linear-gradient(180deg,var(--pink-100),var(--cream));border-radius:22px;padding:28px;box-shadow:var(--card-shadow);}
+    .hero h1{font-family:Pacifico;font-size:44px;margin:0;color:#6b1130}
+    .hero p{margin:12px 0 18px;font-size:16px;opacity:0.9}
+    .cta{display:inline-block;background:linear-gradient(90deg,var(--pink-300),var(--pink-500));color:white;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    .hero-illus{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .strawberry-plate{width:100%;max-width:380px;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.12);}
+    .features{display:flex;gap:12px;margin-top:12px}
+    .feat{background:var(--glass);backdrop-filter:blur(6px);padding:8px 12px;border-radius:12px;border:1px solid var(--glass-border);font-size:14px}
+
+    main{padding:18px 24px 72px}
+    .section{margin:28px 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:white;border-radius:16px;padding:12px;border:1px solid #fff;border-bottom:6px solid rgba(0,0,0,0.03);box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+    .card h3{margin:0;font-size:18px}
+    .price{font-weight:700;color:var(--pink-500)}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-outline{background:transparent;border:2px solid var(--pink-300);color:var(--pink-500)}
+    .btn-primary{background:var(--pink-500);color:white}
+
+    .about{display:flex;gap:18px;align-items:center}
+    .about img{width:280px;border-radius:14px;object-fit:cover}
+
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .testimonial{background:linear-gradient(180deg,#fff,#fff8fb);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.03)}
+
+    footer{padding:28px 24px;border-top:1px dashed rgba(0,0,0,0.05);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+
+    /* Create your bliss modal */
+    .modal{position:fixed;inset:0;background:rgba(11,6,8,0.45);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-card{background:white;padding:18px;border-radius:16px;max-width:720px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,0.3)}
+    .toppings{display:flex;flex-wrap:wrap;gap:8px}
+    .topping{padding:8px 10px;border-radius:10px;border:1px solid #eee;cursor:pointer}
+    .topping.selected{border-color:var(--pink-500);background:linear-gradient(90deg,#fff0f2,#fff)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .hero-illus{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">SB</div>
+      <div>
+        <div style="font-family:Pacifico;font-size:18px">Strawberry Bliss</div>
+        <div style="font-size:12px;opacity:0.8">Fresas con crema artesanales</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#about">Sobre nosotros</a>
+      <a href="#crear">Crea tu Bliss</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Endulza tu día con<br><span style="color:var(--pink-500)">Strawberry Bliss</span></h1>
+      <p>Fresas frescas, crema artesanal y toppings irresistibles. Pide para llevar o recibe a domicilio.</p>
+      <a class="cta" href="#productos">Ordena ahora</a>
+      <div style="margin-top:18px" class="features">
+        <div class="feat">Ingredientes locales</div>
+        <div class="feat">Entrega en 30–45 min</div>
+        <div class="feat">Hecho a mano</div>
+      </div>
+    </div>
+    <div class="hero-illus">
+      <div class="strawberry-plate">
+        <img src="https://sdmntprcentralus.oaiusercontent.com/files/00000000-119c-61f5-a7c2-bb6c63dfd03e/raw?se=2025-10-01T03%3A36%3A49Z&sp=r&sv=2024-08-04&sr=b&scid=805685c4-da8c-530b-a533-88f7bb97fd33&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-30T22%3A44%3A03Z&ske=2025-10-01T22%3A44%3A03Z&sks=b&skv=2024-08-04&sig=X3iswZ6mG%2B4DkqSRjz0YCkI2wrCrH0fLQLVG7Y17H5M%3D" alt="Fresas con crema" style="width:100%;display:block">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline" onclick="openModal()">Crea tu Bliss</button>
+        <button class="btn btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver productos</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="productos" class="section">
+      <h2>Productos destacados</h2>
+      <div class="cards" id="productGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Sobre nosotros</h2>
+      <div class="about">
+        <div>
+          <p>Strawberry Bliss nació de un antojo y de las ganas de compartir algo simple y delicioso. Seleccionamos fresas de pequeños productores y preparamos nuestra crema artesanal cada mañana.</p>
+          <ul>
+            <li>Frescura garantizada</li>
+            <li>Sin conservantes artificiales</li>
+            <li>Envíos y recogida en tienda</li>
+          </ul>
+        </div>
+        <img src="https://sdmntprcentralus.oaiusercontent.com/files/00000000-119c-61f5-a7c2-bb6c63dfd03e/raw?se=2025-10-01T03%3A36%3A49Z&sp=r&sv=2024-08-04&sr=b&scid=805685c4-da8c-530b-a533-88f7bb97fd33&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-30T22%3A44%3A03Z&ske=2025-10-01T22%3A44%3A03Z&sks=b&skv=2024-08-04&sig=X3iswZ6mG%2B4DkqSRjz0YCkI2wrCrH0fLQLVG7Y17H5M%3D" alt="Nuestra cocina">
+      </div>
+    </section>
+
+    <section id="testimonios" class="section">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="testimonials">
+        <div class="testimonial">“Deliciosas y super frescas. ¡Mi nueva adicción!” — <strong>María</strong></div>
+        <div class="testimonial">“El packaging es hermoso y todo llegó a tiempo.” — <strong>Juan</strong></div>
+        <div class="testimonial">“Perfectas para regalar. Recomendadas 100%.” — <strong>Camila</strong></div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section">
+      <h2>Ubicación y delivery</h2>
+      <p>Puedes recoger en tienda o pedir a domicilio. Haz tu pedido por WhatsApp o usa el carrito.</p>
+      <!-- Replace with your Google Maps iframe when ready -->
+      <div style="border-radius:12px;overflow:hidden;max-width:900px;box-shadow:var(--card-shadow)">
+        
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <h2>Contacto</h2>
+      <form onsubmit="event.preventDefault(); alert('Gracias! Nos pondremos en contacto.')" style="max-width:720px;display:grid;gap:10px">
+        <input placeholder="Nombre" required style="padding:10px;border-radius:10px;border:1px solid #eee">
+        <input placeholder="Correo" type="email" required style="padding:10px;border-radius:10px;border:1px solid #eee">
+        <textarea placeholder="Mensaje" rows="4" style="padding:10px;border-radius:10px;border:1px solid #eee"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" type="submit">Enviar</button>
+          <a class="btn btn-outline" href="https://wa.me/112233" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>© Strawberry Bliss — Frescas & Cremosas</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="font-size:14px;opacity:0.85">Síguenos</div>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+    </div>
+  </footer>
+
+  <!-- modal create your bliss -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>¡Crea tu Bliss!</h3>
+      <p>Elige crema, toppings y tamaño. Al finalizar puedes copiar tu pedido o enviarlo por WhatsApp.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="size">
+          <option value="Pequeño">Pequeño</option>
+          <option value="Mediano" selected>Mediano</option>
+          <option value="Grande">Grande</option>
+        </select>
+        <select id="cream">
+          <option value="Crema clásica">Crema clásica</option>
+          <option value="Crema de vainilla">Crema de vainilla</option>
+          <option value="Crema de queso">Crema de queso</option>
+        </select>
+      </div>
+      <div class="toppings" id="toppings">
+        <div class="topping" data-name="Chocolate">Chocolate</div>
+        <div class="topping" data-name="Galleta">Galleta</div>
+        <div class="topping" data-name="Coco">Coco</div>
+        <div class="topping" data-name="Miel">Miel</div>
+        <div class="topping" data-name="Granola">Granola</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" onclick="finishBliss()">Finalizar</button>
+        <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {id:1,name:'Fresas con crema clásicas',price:8,img:'https://i.pinimg.com/1200x/cc/a3/79/cca379b2f082dcdb4d7253e81cfa6d56.jpg'},
+      {id:2,name:'Fresas con chocolate',price:9,img:'https://i.pinimg.com/236x/6f/5b/1d/6f5b1d393278613f45bc7fd5cb6b9129.jpg'},
+      {id:3,name:'Malteada Strawberry Bliss',price:6,img:'https://sarasellos.com/wp-content/uploads/2025/05/malteada-fresa-3-724x1024.webp'},
+      {id:4,name:'Caja regalo (6 unidades)',price:28,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR79UPOvh0QmbDfypyrciip2zpeeU1hmt_c_tB6HzQ_8luiwLxlACCz_wZ0t4x7ctIsj88&usqp=CAU'}
+    ];
+
+    function renderProducts(){
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML='';
+      products.forEach(p=>{
+        const el = document.createElement('div');
+        el.className='card';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price">$${p.price}</div>
+            <div class="controls">
+              <button class="btn btn-outline" onclick="addToCart(${p.id})">Agregar</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      })
+    }
+
+    let cart = [];
+    function addToCart(id){
+      const prod = products.find(x=>x.id===id);
+      cart.push(prod);
+      alert(prod.name + ' agregado al carrito. Total: $' + cart.reduce((s,i)=>s+i.price,0));
+    }
+
+    // modal behaviours
+    function openModal(){document.getElementById('modal').classList.add('open');document.getElementById('modal').ariaHidden=false}
+    function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('modal').ariaHidden=true}
+    document.getElementById('toppings').addEventListener('click', e=>{
+      const t = e.target.closest('.topping');
+      if(!t) return;
+      t.classList.toggle('selected');
+    })
+    function finishBliss(){
+      const size = document.getElementById('size').value;
+      const cream = document.getElementById('cream').value;
+      const toppings = [...document.querySelectorAll('.topping.selected')].map(n=>n.dataset.name);
+      const text = `Pedido: ${size} - ${cream} | Toppings: ${toppings.join(', ') || 'Ninguno'}`;
+      const wa = 'https://wa.me/57300?text=' + encodeURIComponent(text);
+      window.open(wa,'_blank');
+      closeModal();
+    }
+
+    // init
+    renderProducts();
+  </script>
+</body>
+</html>
